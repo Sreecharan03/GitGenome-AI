@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-bg-base text-slate-100 font-sans antialiased;
+    margin: 0;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-bg-base; }
+  ::-webkit-scrollbar-thumb { @apply bg-border-bright rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-500; }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-card border border-border rounded-xl p-5;
+  }
+  .card-elevated {
+    @apply bg-bg-elevated border border-border rounded-xl p-5;
+  }
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg bg-accent-cyan text-bg-base font-semibold text-sm
+           hover:bg-cyan-300 transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply px-4 py-2 rounded-lg border border-border text-slate-300 text-sm font-medium
+           hover:bg-bg-elevated hover:border-border-bright transition-all duration-200;
+  }
+  .input {
+    @apply w-full bg-bg-elevated border border-border rounded-lg px-4 py-2.5 text-sm text-slate-100
+           placeholder-slate-500 outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan/20
+           transition-all duration-200;
+  }
+  .badge-high     { @apply inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/20; }
+  .badge-medium   { @apply inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-yellow-500/15 text-yellow-400 border border-yellow-500/20; }
+  .badge-low      { @apply inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-red-500/15 text-red-400 border border-red-500/20; }
+  .badge-exceptional   { @apply inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-purple-500/15 text-purple-400 border border-purple-500/20; }
+  .badge-highly-unique { @apply inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-400 border border-cyan-500/20; }
+  .badge-moderately    { @apply inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-400 border border-blue-500/20; }
+  .badge-common        { @apply inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-500/15 text-slate-400 border border-slate-500/20; }
+}
+
+.glow-cyan    { box-shadow: 0 0 24px rgba(0, 212, 255, 0.12); }
+.glow-purple  { box-shadow: 0 0 24px rgba(168, 85, 247, 0.12); }
+.glow-green   { box-shadow: 0 0 24px rgba(16, 185, 129, 0.12); }
+.glow-yellow  { box-shadow: 0 0 24px rgba(245, 158, 11, 0.12); }
